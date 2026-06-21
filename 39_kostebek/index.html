@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Köstebek — Ajan Avı</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <h1>KÖSTE<span>BEK</span></h1>
+    <p>Aranızdaki ajanı bulun — ya da kelimeyi gizleyin.</p>
+  </div>
+
+  <!-- ============ 1. KURULUM ============ -->
+  <section id="s-setup" class="screen active">
+    <div class="card">
+      <h2>Oyuncular</h2>
+      <div class="row">
+        <input id="nameInput" type="text" placeholder="Oyuncu adı" maxlength="14" autocomplete="off" />
+        <button class="add" id="addBtn">＋</button>
+      </div>
+      <ul class="players" id="playerList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Köstebek Sayısı</h2>
+      <div class="stepper">
+        <button id="spyMinus">−</button>
+        <div class="val" id="spyVal">1</div>
+        <button id="spyPlus">＋</button>
+      </div>
+      <p class="hint" id="spyHint">Köstebekler kelimeyi bilmez, sadece bir ipucu alır.</p>
+    </div>
+
+    <div class="card">
+      <h2>Kategori</h2>
+      <div class="chips" id="catChips"></div>
+    </div>
+
+    <button class="btn" id="startBtn" disabled>Oyunu Başlat</button>
+    <p class="muted">En az 3 oyuncu gerekir. Telefon elden ele gezecek.</p>
+  </section>
+
+  <!-- ============ 2. KART GÖSTERME ============ -->
+  <section id="s-pass" class="screen">
+    <div class="card pass" id="passCard"></div>
+  </section>
+
+  <!-- ============ 3. TUR / ANIMSATMA ============ -->
+  <section id="s-round" class="screen">
+    <div class="card">
+      <h2>Anımsatma Turu</h2>
+      <p class="muted left">
+        Sırayla herkes ana kelimeyle ilgili <b>tek bir kelime</b> söyler.
+        Çok açık etme — ama bildiğini de kanıtla. Köstebek uyanıklık yapıp ortalama bir kelime atar!
+      </p>
+      <ul class="order" id="orderList"></ul>
+    </div>
+
+    <div class="card center">
+      <h2>Süre (opsiyonel)</h2>
+      <div class="timer" id="timer">02:00</div>
+      <div class="row">
+        <button class="btn secondary" id="timerToggle">Başlat</button>
+        <button class="btn secondary narrow" id="timerReset">Sıfırla</button>
+      </div>
+    </div>
+
+    <button class="btn danger" id="toVote">Tartışma Bitti → Oylama</button>
+  </section>
+
+  <!-- ============ 4. OYLAMA / AVLAMA ============ -->
+  <section id="s-vote" class="screen">
+    <div class="card">
+      <h2>Avlama Aşaması</h2>
+      <p class="muted left">Tartışın ve bir köstebek olduğunu düşündüğünüz kişiyi seçin.</p>
+      <div class="chips" id="voteChips"></div>
+    </div>
+    <button class="btn" id="accuseBtn" disabled>Seçilen Kişiyi Yakala</button>
+    <button class="btn secondary" id="revealAllBtn">Kimse yok / Direkt ifşa et</button>
+  </section>
+
+  <!-- ============ 5. KÖSTEBEK TAHMİNİ ============ -->
+  <section id="s-guess" class="screen">
+    <div class="card center">
+      <h2 id="guessTitle">Yakalandın!</h2>
+      <p class="muted" id="guessSub"></p>
+      <p class="lead">Son şans: <b>ana kelimeyi</b> doğru tahmin edersen oyunu sen kazanırsın.</p>
+      <input id="guessInput" type="text" placeholder="Ana kelime tahmini..." autocomplete="off" />
+      <button class="btn good" id="guessSubmit">Tahmini Gönder</button>
+      <button class="btn secondary" id="guessSkip">Pas geç / bilemedi</button>
+    </div>
+  </section>
+
+  <!-- ============ 6. SONUÇ ============ -->
+  <section id="s-result" class="screen">
+    <div class="card result">
+      <div class="em" id="resEmoji">🎉</div>
+      <h2 id="resTitle">—</h2>
+      <p class="muted" id="resSub"></p>
+      <div class="card inner left">
+        <div class="reveal-word">Ana kelime: <b id="resWord"></b></div>
+        <div class="reveal-list" id="resList"></div>
+      </div>
+    </div>
+    <button class="btn" id="againSame">Aynı Oyuncularla Tekrar</button>
+    <button class="btn secondary" id="againNew">Yeni Oyun / Ayarlar</button>
+  </section>
+</div>
+
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
